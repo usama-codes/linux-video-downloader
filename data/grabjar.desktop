@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=GrabJar
+GenericName=Video Downloader
+Comment=Download video or MP3 from a link
+Exec="@BIN@" %U
+Icon=grabjar
+Categories=AudioVideo;
+Terminal=false
