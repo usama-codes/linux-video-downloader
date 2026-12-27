@@ -1,9 +1,11 @@
-# GrabJar
+# Linux Video Downloader: a simple yt-dlp GUI
 
-A small Linux window for [yt-dlp](https://github.com/yt-dlp/yt-dlp). Paste a link,
-pick Video or MP3, press Download.
+A free, open source video downloader for Linux. Paste a link, pick MP4 video or MP3
+audio, and press Download. It is a small desktop app for
+[yt-dlp](https://github.com/yt-dlp/yt-dlp), so it works with YouTube and the many other
+sites yt-dlp supports, with no terminal commands.
 
-![GrabJar](docs/screenshot.png)
+![Linux Video Downloader](docs/screenshot.png)
 
 ## Features
 
@@ -33,13 +35,27 @@ Tested on Fedora with KDE. The Debian, Ubuntu and Arch commands are untested.
 ## Install
 
 ```sh
-git clone https://github.com/usama-codes/grabjar.git
-cd grabjar
+git clone https://github.com/usama-codes/linux-video-downloader.git
+cd linux-video-downloader
 ./install.sh
 ```
 
 To remove it, run `./uninstall.sh`. To run without installing:
-`python3 grabjar.py`.
+`python3 linux_video_downloader.py`.
+
+## How to
+
+**Download a YouTube video on Linux:** paste the link, choose *Video (MP4)* and a
+quality, then press *Download*.
+
+**Save a video as MP3 on Linux:** paste the link, choose *Audio (MP3)* and a
+quality, then press *Download*.
+
+**Download a whole playlist:** paste the playlist link and tick *Whole playlist*. To get
+only some of it, type the items you want, such as `1-5,8`.
+
+**Download a video with subtitles:** open *More options* and tick *Add subtitles to
+videos*.
 
 ## Problems
 

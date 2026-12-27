@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# GrabJar - a small window around yt-dlp.
+# Linux Video Downloader - a small window around yt-dlp.
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Paste a link, pick Video or MP3, press Download."""
 import glob
@@ -116,13 +116,13 @@ def find_js_runtime(ytdlp):
 class Window(QWidget):
     def __init__(self, settings=None):
         super().__init__()
-        self.settings = settings or QSettings("grabjar",
-                                              "grabjar")
+        self.settings = settings or QSettings("linux-video-downloader",
+                                              "linux-video-downloader")
         self.ytdlp = find_program("yt-dlp")
         self.js_runtime = find_js_runtime(self.ytdlp) if self.ytdlp else None
         self.queue = []      # jobs waiting: (list row, arguments, folder)
         self.current = None  # the job running now
-        self.setWindowTitle("GrabJar")
+        self.setWindowTitle("Linux Video Downloader")
         self.setMinimumWidth(520)
         self.setAcceptDrops(True)
         self.build_ui()
@@ -443,13 +443,13 @@ class Window(QWidget):
     def notify(self, message):
         if not self.isActiveWindow() and shutil.which("notify-send"):
             QProcess.startDetached(
-                "notify-send", ["-a", "GrabJar", "--",
-                                "GrabJar", message])
+                "notify-send", ["-a", "Linux Video Downloader", "--",
+                                "Linux Video Downloader", message])
 
     def closeEvent(self, event):
         if self.current is not None:
             answer = QMessageBox.question(
-                self, "GrabJar",
+                self, "Linux Video Downloader",
                 "A download is still running. Stop it and close?")
             if answer != QMessageBox.Yes:
                 event.ignore()
@@ -465,9 +465,9 @@ def main():
         print(VERSION)
         return 0
     app = QApplication(sys.argv)
-    app.setApplicationName("GrabJar")
-    app.setDesktopFileName("grabjar")
-    app.setWindowIcon(QIcon.fromTheme("grabjar"))
+    app.setApplicationName("Linux Video Downloader")
+    app.setDesktopFileName("linux-video-downloader")
+    app.setWindowIcon(QIcon.fromTheme("linux-video-downloader"))
     window = Window()
     links = split_links(" ".join(sys.argv[1:]))
     window.url.setText(" ".join(links))

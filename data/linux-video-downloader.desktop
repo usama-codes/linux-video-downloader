@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=GrabJar
-GenericName=Video Downloader
+Name=Linux Video Downloader
+GenericName=yt-dlp GUI
 Comment=Download video or MP3 from a link
 Exec="@BIN@" %U
-Icon=grabjar
+Icon=linux-video-downloader
 Categories=AudioVideo;
 Terminal=false

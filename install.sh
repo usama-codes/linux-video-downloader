@@ -11,11 +11,11 @@ for tool in yt-dlp ffmpeg setsid; do
     command -v "$tool" >/dev/null || echo "Warning: $tool is not installed."
 done
 
-install -Dm755 "$src/grabjar.py" "$bin/grabjar"
-install -Dm644 "$src/data/grabjar.svg" \
-    "$data/icons/hicolor/scalable/apps/grabjar.svg"
+install -Dm755 "$src/linux_video_downloader.py" "$bin/linux-video-downloader"
+install -Dm644 "$src/data/linux-video-downloader.svg" \
+    "$data/icons/hicolor/scalable/apps/linux-video-downloader.svg"
 mkdir -p "$data/applications"
-sed "s|@BIN@|$bin/grabjar|" "$src/data/grabjar.desktop" \
-    > "$data/applications/grabjar.desktop"
+sed "s|@BIN@|$bin/linux-video-downloader|" "$src/data/linux-video-downloader.desktop" \
+    > "$data/applications/linux-video-downloader.desktop"
 command -v kbuildsycoca6 >/dev/null && kbuildsycoca6 >/dev/null 2>&1 || true
-echo "Installed. Open GrabJar from your app menu."
+echo "Installed. Open Linux Video Downloader from your app menu."
